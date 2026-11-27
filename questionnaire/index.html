@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traversées · Questionnaire</title>
+  <style>
+    :root { --fond: #050608; --texte: #e9e3d6; --doux: #9a9282; --sable: #c8b48c; --trait: #2a2622; --carte: #0d0e10; --bon: #8fb38a; --faux: #d08a7a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--fond); color: var(--texte); font-family: Georgia, "Times New Roman", serif; }
+    body { animation: apparition 1.2s ease both; transition: opacity 0.9s ease; }
+    body.sortie { opacity: 0; }
+    @keyframes apparition { from { opacity: 0; } to { opacity: 1; } }
+    a { color: var(--sable); }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+    .retour { display: inline-block; margin: 0 0 32px; font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.08em; color: var(--doux); text-decoration: none; border-bottom: 1px solid #3a352f; padding-bottom: 2px; }
+    .retour:hover, .retour:focus-visible { color: var(--texte); outline: none; }
+    .surtitre { margin: 0 0 6px; color: var(--doux); font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; }
+    h1 { font-weight: 400; font-size: clamp(40px, 7vw, 64px); letter-spacing: 0.06em; margin: 0 0 14px; color: var(--sable); }
+    .intro { color: #cfc8b9; line-height: 1.65; font-size: 17px; margin: 0 0 28px; text-wrap: pretty; }
+    .identite { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 40px; }
+    .identite label { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--doux); display: grid; gap: 6px; }
+    input[type=text], textarea { width: 100%; font: 16px/1.55 Georgia, serif; color: var(--texte); background: var(--carte); border: 1px solid #2e2a25; border-radius: 3px; padding: 10px 12px; }
+    textarea { min-height: 96px; resize: vertical; }
+    input[type=text]:focus, textarea:focus { outline: 1px solid var(--sable); border-color: var(--sable); }
+
+    section.partie { margin: 0 0 56px; }
+    section.partie > h2 { font-weight: 400; font-size: clamp(24px, 3.6vw, 30px); margin: 0 0 6px; color: var(--texte); }
+    section.partie > h2 .num { color: var(--sable); margin-right: 10px; }
+    .consigne { margin: 0 0 22px; color: var(--doux); font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.55; }
+    .question { background: var(--carte); border: 1px solid #1f1d1a; border-left: 2px solid #3a352f; border-radius: 3px; padding: 18px 20px; margin: 0 0 14px; }
+    .question.bonne { border-left-color: var(--bon); }
+    .question.mauvaise { border-left-color: var(--faux); }
+    .question .enonce { margin: 0 0 12px; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+    .question .enonce .n { color: var(--sable); font-family: system-ui, sans-serif; font-size: 13px; margin-right: 8px; }
+    .choix { display: grid; gap: 8px; }
+    .choix label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; line-height: 1.45; color: #d8d1c2; font-size: 15.5px; }
+    .choix input { accent-color: var(--sable); margin-top: 4px; flex: none; }
+    .choix label.juste { color: var(--bon); }
+    .choix label.erreur { color: var(--faux); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .explication { display: none; margin: 12px 0 0; padding: 10px 12px; font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.55; color: #d8cfb8; background: rgba(200, 180, 140, 0.07); border-left: 2px solid var(--sable); }
+    .question.corrigee .explication { display: block; }
+    .aide { margin: 8px 0 0; font-family: system-ui, sans-serif; font-size: 13px; color: var(--doux); }
+
+    /* Tableau des causes */
+    .causes { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 14px; }
+    .causes th, .causes td { padding: 10px 6px; border-bottom: 1px solid var(--trait); text-align: center; vertical-align: middle; }
+    .causes thead th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; color: var(--doux); vertical-align: bottom; }
+    .causes tbody th { text-align: left; font-family: Georgia, serif; font-weight: 400; font-size: 16px; color: var(--texte); }
+    .causes tbody th small { display: block; font-family: system-ui, sans-serif; font-size: 12px; color: var(--doux); margin-top: 2px; }
+    .causes input { accent-color: var(--sable); width: 18px; height: 18px; cursor: pointer; }
+    .causes td.attendu { background: rgba(143, 179, 138, 0.14); }
+    .causes td.accepte { background: rgba(200, 180, 140, 0.08); }
+    .causes td.manque { box-shadow: inset 0 0 0 1px var(--faux); }
+    .causes td.trop { background: rgba(208, 138, 122, 0.16); }
+    .tableau { overflow-x: auto; margin: 0 0 14px; }
+    .legende { font-family: system-ui, sans-serif; font-size: 13px; color: var(--doux); line-height: 1.6; display: none; }
+    .legende.visible { display: block; }
+    .legende span { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin: 0 6px 0 12px; border-radius: 2px; }
+
+    .echelle { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-family: system-ui, sans-serif; font-size: 13px; color: var(--doux); }
+    .echelle label { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 42px; }
+    .echelle input { accent-color: var(--sable); }
+    .ligne-echelle { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+    .ligne-echelle > span { font-family: system-ui, sans-serif; font-size: 13px; color: #cfc8b9; }
+
+    .compteur { font-family: system-ui, sans-serif; font-size: 12px; color: var(--doux); text-align: right; margin-top: 4px; }
+
+    .boutons { display: flex; gap: 14px; flex-wrap: wrap; margin: 18px 0 0; }
+    button { font: 15px Georgia, serif; letter-spacing: 0.04em; color: var(--texte); background: transparent; border: 1px solid var(--sable); padding: 11px 22px; border-radius: 2px; cursor: pointer; transition: background 0.3s, color 0.3s; }
+    button:hover, button:focus-visible { background: var(--sable); color: var(--fond); outline: none; }
+    button.discret { border-color: #3a352f; color: var(--doux); }
+    button.discret:hover, button.discret:focus-visible { background: #2a2622; color: var(--texte); }
+
+    #bilan { display: none; margin: 0 0 40px; padding: 22px 24px; border: 1px solid rgba(200, 180, 140, 0.4); border-radius: 3px; background: rgba(200, 180, 140, 0.05); }
+    #bilan.visible { display: block; }
+    #bilan h2 { font-weight: 400; margin: 0 0 10px; color: var(--sable); }
+    #bilan p { margin: 6px 0; line-height: 1.6; }
+    .notification { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; transition: opacity 0.4s, transform 0.4s; background: #1a1916; border: 1px solid var(--sable); padding: 10px 18px; font-family: system-ui, sans-serif; font-size: 14px; border-radius: 3px; pointer-events: none; }
+    .notification.visible { opacity: 1; transform: translate(-50%, 0); }
+    footer { margin-top: 48px; color: #5e584f; font-family: system-ui, sans-serif; font-size: 12px; line-height: 1.6; }
+
+    @media (max-width: 560px) {
+      .identite { grid-template-columns: 1fr; }
+      .ligne-echelle { grid-template-columns: 1fr; }
+      .causes thead th { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+    /* Impression : une copie propre à remettre */
+    @media print {
+      :root { --texte: #111; --doux: #555; --sable: #6a5a3a; --carte: #fff; --trait: #ccc; }
+      html, body { background: #fff; color: #111; }
+      main { padding: 0; max-width: none; }
+      .retour, .boutons, .notification, footer, .aide { display: none !important; }
+      .question { break-inside: avoid; border: 1px solid #ccc; }
+      input[type=text], textarea { border: 1px solid #bbb; background: #fff; color: #111; }
+      textarea { min-height: 0; }
+      .choix label, .causes tbody th, .intro, .ligne-echelle > span { color: #111; }
+      .explication { color: #333; background: #f4f2ec; }
+      #bilan { border-color: #999; background: #f7f5ef; }
+      h1, #bilan h2 { color: #3a2f1a; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="retour" href="../#chapitres">← Tous les chapitres</a>
+    <p class="surtitre">Pour terminer</p>
+    <h1>Questionnaire</h1>
+    <p class="intro">Vous avez suivi Rosa, Mateo, Julio, Yesenia, Don Ernesto, Valeria et Joseph, du jour du départ jusqu'au centre de détention. Ce questionnaire vous aide à mettre des mots sur ce que vous avez vu et ressenti. Il n'y a pas de piège : les deux premières parties se corrigent quand vous cliquez sur « Voir mon bilan » ; les autres n'ont pas de bonne réponse unique. Vos réponses restent sur cet appareil : à la fin, imprimez-les (ou enregistrez-les en PDF) ou copiez-les pour les remettre à votre enseignant·e.</p>
+
+    <div class="identite">
+      <label>Prénom et nom<input type="text" data-cle="nom" autocomplete="name"></label>
+      <label>Groupe<input type="text" data-cle="groupe"></label>
+    </div>
+
+    <div id="bilan" aria-live="polite"></div>
+
+    <section class="partie" id="partie1">
+      <h2><span class="num">1</span>Ce que vous avez vu</h2>
+      <p class="consigne">Une seule réponse par question.</p>
+      <div id="qcm"></div>
+    </section>
+
+    <section class="partie" id="partie2">
+      <h2><span class="num">2</span>Pourquoi sont-ils partis ?</h2>
+      <p class="consigne">Pour chaque personne, cochez toutes les causes de départ qui apparaissent dans son histoire. On part rarement pour une seule raison.</p>
+      <div class="tableau"><table class="causes" id="causes"></table></div>
+      <p class="legende" id="legende-causes"><span style="background: rgba(143,179,138,0.5)"></span>cause attendue<span style="background: rgba(200,180,140,0.35)"></span>cause qu'on peut aussi défendre<span style="background: rgba(208,138,122,0.5)"></span>pas dans son histoire<span style="box-shadow: inset 0 0 0 1px #d08a7a"></span>oubliée</p>
+      <div class="question">
+        <p class="enonce"><span class="n">2.2</span>Quelle cause revient le plus souvent ? Pourquoi dit-on qu'on part rarement pour une seule raison ?</p>
+        <textarea data-cle="causes_texte"></textarea>
+      </div>
+    </section>
+
+    <section class="partie" id="partie3">
+      <h2><span class="num">3</span>Ce que vous avez vécu</h2>
+      <p class="consigne">Répondez avec vos mots, en quelques phrases.</p>
+      <div class="question">
+        <p class="enonce"><span class="n">3.1</span>Quel moment vous a le plus marqué·e dans les quatre chapitres ? Décrivez-le, puis dites pourquoi.</p>
+        <textarea data-cle="moment"></textarea>
+      </div>
+      <div class="question">
+        <p class="enonce"><span class="n">3.2</span>Au chapitre 4, on vous a tendu un formulaire en anglais. L'avez-vous signé ?</p>
+        <div class="choix" data-radio="signe">
+          <label><input type="radio" name="signe" value="oui"> Oui, j'ai signé.</label>
+          <label><input type="radio" name="signe" value="non"> Non, je n'ai pas signé.</label>
+          <label><input type="radio" name="signe" value="rien"> Je n'ai pas choisi à temps.</label>
+        </div>
+        <p class="aide">Pourquoi ? Qu'est-ce qui vous aurait aidé·e à décider ?</p>
+        <textarea data-cle="signe_pourquoi"></textarea>
+      </div>
+      <div class="question">
+        <p class="enonce"><span class="n">3.3</span>Pendant l'aventure, avez-vous aidé quelqu'un (boire l'eau de Julio, relever Don Ernesto, donner votre couverture à Rosa) ? Qu'est-ce qui vous a décidé·e, ou retenu·e ?</p>
+        <textarea data-cle="aide"></textarea>
+      </div>
+      <div class="question">
+        <p class="enonce"><span class="n">3.4</span>Les personnages sont fictifs, mais composés à partir de récits de migrants réels. Est-ce honnête de les présenter ainsi ? Qu'est-ce que cela change pour vous ?</p>
+        <textarea data-cle="fiction"></textarea>
+      </div>
+    </section>
+
+    <section class="partie" id="partie4">
+      <h2><span class="num">4</span>Prendre position</h2>
+      <p class="consigne">« Un État a le droit de contrôler ses frontières. Les personnes qui migrent ont aussi des droits. » Comment concilier les deux ? Construisez une réponse argumentée, en vous appuyant sur au moins un exemple vu dans <em>Traversées</em>.</p>
+      <div class="question">
+        <p class="enonce"><span class="n">4.1</span>Votre position, en une ou deux phrases.</p>
+        <textarea data-cle="position" style="min-height:70px"></textarea>
+      </div>
+      <div class="question">
+        <p class="enonce"><span class="n">4.2</span>Un premier argument, et un exemple tiré de l'aventure.</p>
+        <textarea data-cle="argument1"></textarea>
+      </div>
+      <div class="question">
+        <p class="enonce"><span class="n">4.3</span>Un deuxième argument, et un autre exemple.</p>
+        <textarea data-cle="argument2"></textarea>
+      </div>
+      <div class="question">
+        <p class="enonce"><span class="n">4.4</span>Que pourrait vous répondre quelqu'un qui n'est pas d'accord ? Que lui diriez-vous ?</p>
+        <textarea data-cle="nuance"></textarea>
+        <p class="compteur" id="compteur"></p>
+      </div>
+    </section>
+
+    <section class="partie" id="partie5">
+      <h2><span class="num">5</span>Avant, et maintenant</h2>
+      <p class="consigne">De 1 (pas du tout) à 5 (tout à fait).</p>
+      <div id="echelles"></div>
+      <div class="question">
+        <p class="enonce"><span class="n">5.4</span>Une question que vous vous posez encore, après ces quatre chapitres :</p>
+        <textarea data-cle="question_ouverte" style="min-height:70px"></textarea>
+      </div>
+    </section>
+
+    <div class="boutons">
+      <button id="btn-bilan">Voir mon bilan</button>
+      <button id="btn-imprimer">Imprimer ou enregistrer en PDF</button>
+      <button id="btn-copier">Copier mes réponses</button>
+      <button id="btn-effacer" class="discret">Tout effacer</button>
+    </div>
+
+    <footer>Traversées · Personnages fictifs, composés à partir de récits de migrants documentés. Vos réponses ne sont envoyées nulle part : elles restent enregistrées dans ce navigateur jusqu'à ce que vous les effaciez.</footer>
+  </main>
+  <div class="notification" id="notification"></div>
+
+  <script>
+    (function () {
+      // ---------- Les questions ----------
+      const QCM = [
+        { q: "Pourquoi Rosa quitte-t-elle San Pedro Sula avec Mateo, le soir même ?",
+          r: ["Le gang lui fait payer la « renta » et menace de prendre Mateo pour qu'il travaille pour lui.", "Elle a reçu une offre de travail à Los Angeles.", "Un ouragan vient de détruire son commerce.", "Sa sœur l'attend pour le mariage de sa fille."], b: 0,
+          e: "Rosa tenait un petit commerce de tortillas. Le gang lui faisait payer la « renta » chaque semaine ; quand elle n'a plus pu payer, il a menacé de recruter Mateo. Elle est partie le soir même, avec un sac." },
+        { q: "Pourquoi Yesenia « ne peut pas rentrer les mains vides » ?",
+          r: ["Elle a promis à son école de revenir diplômée.", "Sa famille a hypothéqué sa terre pour payer son voyage.", "Elle doit rejoindre son mari qui l'attend.", "Elle fuit une guerre dans son village."], b: 1,
+          e: "La famille de Yesenia a hypothéqué sa terre pour payer le voyage. Si elle ne travaille pas là-bas, ses parents perdront la maison. La dette continue même si elle est expulsée." },
+        { q: "Don Ernesto cultivait le maïs dans le Guerrero, au Mexique. Qu'est-ce qui l'a poussé à partir ?",
+          r: ["Il voulait prendre sa retraite au bord de la mer.", "Son village a été inondé et reconstruit ailleurs.", "Il ne pleut plus comme avant, des hommes armés contrôlent la route du marché, et son fils vit en Arizona.", "Le gouvernement a acheté ses terres."], b: 2,
+          e: "Trois raisons à la fois : la sécheresse (le climat), la violence (les hommes armés sur la route du marché) et la famille (son fils, qui travaille dans les toitures en Arizona)." },
+        { q: "Valeria était infirmière à Maracaibo, au Venezuela. Pourquoi est-elle partie ?",
+          r: ["Elle avait perdu son diplôme.", "L'hôpital manquait de tout et son salaire d'un mois suffisait à peine pour un kilo de farine et six œufs.", "Elle voulait suivre Joseph, qu'elle connaissait déjà.", "Elle avait été mutée dans un hôpital aux États-Unis."], b: 1,
+          e: "Coupures d'électricité, plus d'antibiotiques ni de sérum, un salaire qui ne nourrit plus : Valeria est partie pour pouvoir envoyer de quoi soigner sa mère." },
+        { q: "Joseph est né en Haïti. D'où part-il, à pied, vers le nord ?",
+          r: ["De Port-au-Prince.", "De Caracas.", "De Mexico.", "De Santiago du Chili, où il a travaillé sept ans."], b: 3,
+          e: "Après le tremblement de terre de 2010, Joseph est allé travailler sur les chantiers de Santiago du Chili. Quand il n'a plus pu renouveler son visa, et comme rentrer en Haïti était impossible à cause des gangs, il a pris la route du nord, à pied." },
+        { q: "Dans la jungle du Darién, que signifient les sacs plastiques bleus noués aux branches ?",
+          r: ["Ce sont des repères laissés par ceux qui sont passés avant, pour ne pas se perdre.", "Ils indiquent un poste de police.", "Ce sont des déchets laissés par des touristes.", "Ils montrent où il faut payer les hommes armés."], b: 0,
+          e: "Il n'y a aucun sentier officiel dans le Darién. Les migrants attachent des sacs bleus aux branches pour montrer le chemin à ceux qui suivent et éviter les ravins." },
+        { q: "Pourquoi Julio est-il mis à part dès l'enregistrement, au chapitre 4 ?",
+          r: ["Il a insulté l'agent.", "Il n'avait aucun papier d'identité.", "Ses empreintes sont déjà dans le système : il a déjà été expulsé une fois.", "Il est mexicain et doit prendre un autre bus."], b: 2,
+          e: "Julio a vécu huit ans à Los Angeles, où sa fille est née, avant d'être expulsé. Une deuxième entrée illégale peut mener à des poursuites et à la prison, puis à une nouvelle expulsion : c'est ce qui lui arrive." },
+        { q: "Pourquoi les migrants appellent-ils les cellules de la Patrouille frontalière des « hieleras » ?",
+          r: ["Parce qu'elles sont près d'une usine de glace.", "Parce que la climatisation y est glaciale.", "Parce qu'on y garde la nourriture au froid.", "Parce qu'elles se trouvent dans le nord, où il neige."], b: 1,
+          e: "« Hielera » veut dire « glacière ». La climatisation y est poussée au maximum ; on donne aux détenus de fines couvertures de survie en plastique métallisé." },
+        { q: "Que dit le principe de non-refoulement ?",
+          r: ["Une personne ne peut entrer qu'une seule fois dans un pays.", "On ne peut pas refuser un visa de travail à un réfugié.", "Les enfants ne peuvent jamais être détenus.", "On ne peut pas renvoyer une personne vers un pays où sa vie ou sa liberté serait menacée."], b: 3,
+          e: "C'est un principe central de la Convention de 1951 relative au statut des réfugiés et de son Protocole de 1967. C'est pour cela que Valeria dit qu'elle a peur de rentrer et demande l'asile au lieu de signer." },
+        { q: "Pourquoi l'absence d'interprète est-elle grave pour Yesenia et Joseph ?",
+          r: ["Ils pourraient signer un document qui les fait renvoyer sans l'avoir compris.", "Ils ne peuvent pas commander leur repas.", "Ils ne peuvent pas lire les panneaux du couloir.", "Ce n'est pas grave : les agents parlent toutes les langues."], b: 0,
+          e: "Le formulaire est en anglais. Yesenia parle mam mieux qu'espagnol, Joseph parle créole. Sans interprète, on peut renoncer à voir un juge ou accepter un renvoi rapide sans le savoir." },
+      ];
+      const CAUSES = [["violence", "Violence, insécurité"], ["pauvrete", "Pauvreté, dette, travail"], ["climat", "Climat, catastrophe naturelle"], ["lois", "Lois, politiques des États"], ["famille", "Famille"]];
+      // attendu : causes qui sont dans le récit ; accepte : causes qu'on peut défendre aussi.
+      const PERSONNES = [
+        { id: "rosa", nom: "Rosa", d: "Honduras", attendu: ["violence"], accepte: ["famille", "pauvrete"] },
+        { id: "julio", nom: "Julio", d: "Salvador", attendu: ["famille"], accepte: ["lois", "pauvrete"] },
+        { id: "yesenia", nom: "Yesenia", d: "Guatemala", attendu: ["pauvrete"], accepte: ["famille"] },
+        { id: "ernesto", nom: "Don Ernesto", d: "Mexique", attendu: ["climat", "violence", "famille"], accepte: ["pauvrete"] },
+        { id: "valeria", nom: "Valeria", d: "Venezuela", attendu: ["pauvrete"], accepte: ["famille", "lois"] },
+        { id: "joseph", nom: "Joseph", d: "Haïti, puis Chili", attendu: ["lois"], accepte: ["violence", "climat", "pauvrete"] },
+      ];
+      const ECHELLES = [
+        { id: "comprendre", t: "5.1 Je comprends pourquoi des personnes quittent leur pays." },
+        { id: "asile", t: "5.2 Je pourrais expliquer à quelqu'un ce qu'est une demande d'asile." },
+        { id: "route", t: "5.3 Je peux décrire les dangers de la route vers les États-Unis." },
+      ];
+
+      // ---------- Mémoire (ce navigateur seulement) ----------
+      const CLE = "traversees-questionnaire";
+      let etat = {};
+      try { etat = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) { etat = {}; }
+      const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} };
+
+      // ---------- Construction ----------
+      const zoneQ = document.getElementById("qcm");
+      QCM.forEach((x, i) => {
+        const d = document.createElement("div"); d.className = "question"; d.id = "q" + i;
+        d.innerHTML = '<p class="enonce"><span class="n">1.' + (i + 1) + "</span></p>" + '<div class="choix"></div><p class="explication"></p>';
+        d.querySelector(".enonce").append(x.q);
+        const c = d.querySelector(".choix");
+        x.r.forEach((t, k) => {
+          const l = document.createElement("label");
+          const inp = document.createElement("input"); inp.type = "radio"; inp.name = "qcm" + i; inp.value = k;
+          inp.checked = etat["qcm" + i] === k;
+          inp.addEventListener("change", () => { etat["qcm" + i] = k; sauver(); if (d.classList.contains("corrigee")) corrigerQ(i); });
+          l.append(inp, document.createTextNode(t)); c.appendChild(l);
+        });
+        d.querySelector(".explication").textContent = x.e;
+        zoneQ.appendChild(d);
+      });
+
+      const table = document.getElementById("causes");
+      table.innerHTML = "<thead><tr><th></th>" + CAUSES.map(([, t]) => "<th>" + t + "</th>").join("") + "</tr></thead><tbody></tbody>";
+      PERSONNES.forEach((p) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th"); th.textContent = p.nom; const sm = document.createElement("small"); sm.textContent = p.d; th.appendChild(sm); tr.appendChild(th);
+        CAUSES.forEach(([c, t]) => {
+          const td = document.createElement("td"); td.dataset.cause = c;
+          const inp = document.createElement("input"); inp.type = "checkbox"; inp.setAttribute("aria-label", p.nom + " : " + t);
+          const k = "cause_" + p.id + "_" + c; inp.checked = !!etat[k];
+          inp.addEventListener("change", () => { etat[k] = inp.checked; sauver(); if (table.classList.contains("corrigee")) corrigerCauses(); });
+          td.appendChild(inp); tr.appendChild(td);
+        });
+        table.querySelector("tbody").appendChild(tr);
+      });
+
+      const zoneE = document.getElementById("echelles");
+      ECHELLES.forEach((x) => {
+        const d = document.createElement("div"); d.className = "question";
+        d.innerHTML = '<p class="enonce"></p>';
+        d.querySelector(".enonce").textContent = x.t;
+        [["avant", "Avant Traversées"], ["apres", "Maintenant"]].forEach(([m, lib]) => {
+          const ligne = document.createElement("div"); ligne.className = "ligne-echelle";
+          const s = document.createElement("span"); s.textContent = lib; ligne.appendChild(s);
+          const e = document.createElement("div"); e.className = "echelle";
+          for (let n = 1; n <= 5; n++) {
+            const l = document.createElement("label");
+            const inp = document.createElement("input"); inp.type = "radio"; inp.name = x.id + "_" + m; inp.value = n;
+            const k = "echelle_" + x.id + "_" + m; inp.checked = etat[k] === n;
+            inp.addEventListener("change", () => { etat[k] = n; sauver(); });
+            l.append(inp, document.createTextNode(String(n))); e.appendChild(l);
+          }
+          ligne.appendChild(e); d.appendChild(ligne);
+        });
+        zoneE.appendChild(d);
+      });
+
+      // Champs de texte et boutons radio nommés
+      document.querySelectorAll("[data-cle]").forEach((el) => {
+        el.value = etat[el.dataset.cle] || "";
+        el.addEventListener("input", () => { etat[el.dataset.cle] = el.value; sauver(); compter(); });
+      });
+      document.querySelectorAll("[data-radio] input").forEach((inp) => {
+        const k = inp.name; inp.checked = etat[k] === inp.value;
+        inp.addEventListener("change", () => { etat[k] = inp.value; sauver(); });
+      });
+      const compteur = document.getElementById("compteur");
+      function compter() {
+        const n = ["position", "argument1", "argument2", "nuance"].map((k) => (etat[k] || "").trim().split(/\s+/).filter(Boolean).length).reduce((a, b) => a + b, 0);
+        compteur.textContent = n ? n + " mots pour la partie 4" : "";
+      }
+      compter();
+
+      // ---------- Correction ----------
+      function corrigerQ(i) {
+        const d = document.getElementById("q" + i), x = QCM[i];
+        d.classList.add("corrigee"); d.classList.remove("bonne", "mauvaise");
+        const choix = etat["qcm" + i];
+        d.querySelectorAll(".choix label").forEach((l, k) => { l.classList.toggle("juste", k === x.b); l.classList.toggle("erreur", k === choix && k !== x.b); });
+        if (choix === undefined) return null;
+        d.classList.add(choix === x.b ? "bonne" : "mauvaise");
+        return choix === x.b;
+      }
+      function corrigerCauses() {
+        table.classList.add("corrigee");
+        document.getElementById("legende-causes").classList.add("visible");
+        let justes = 0;
+        PERSONNES.forEach((p, i) => {
+          const tr = table.querySelectorAll("tbody tr")[i];
+          let ok = true;
+          tr.querySelectorAll("td").forEach((td) => {
+            const c = td.dataset.cause, coche = !!etat["cause_" + p.id + "_" + c];
+            const att = p.attendu.includes(c), acc = p.accepte.includes(c);
+            td.className = att ? "attendu" : acc ? "accepte" : "";
+            if (att && !coche) { td.classList.add("manque"); ok = false; }
+            if (!att && !acc && coche) { td.classList.add("trop"); ok = false; }
+          });
+          if (ok) justes++;
+        });
+        return justes;
+      }
+      function bilan() {
+        let bons = 0, repondus = 0;
+        QCM.forEach((_, i) => { const r = corrigerQ(i); if (r !== null) repondus++; if (r) bons++; });
+        const c = corrigerCauses();
+        const ouvertes = ["causes_texte", "moment", "signe_pourquoi", "aide", "fiction", "position", "argument1", "argument2", "nuance", "question_ouverte"].filter((k) => (etat[k] || "").trim().length > 20).length;
+        const b = document.getElementById("bilan");
+        b.innerHTML = "";
+        const h = document.createElement("h2"); h.textContent = "Votre bilan"; b.appendChild(h);
+        const p = (t) => { const e = document.createElement("p"); e.textContent = t; b.appendChild(e); };
+        p("Partie 1 : " + bons + " bonne" + (bons > 1 ? "s" : "") + " réponse" + (bons > 1 ? "s" : "") + " sur " + QCM.length + (repondus < QCM.length ? " (" + (QCM.length - repondus) + " sans réponse)" : "") + ". Les explications sont affichées sous chaque question.");
+        p("Partie 2 : " + c + " personne" + (c > 1 ? "s" : "") + " sur " + PERSONNES.length + " dont toutes les causes attendues sont cochées, sans erreur. Les couleurs du tableau montrent les causes attendues et celles qu'on peut défendre.");
+        p("Parties 3 à 5 : " + ouvertes + " réponse" + (ouvertes > 1 ? "s" : "") + " rédigée" + (ouvertes > 1 ? "s" : "") + " sur 10. Il n'y a pas de bonne réponse unique : votre enseignant·e les lira.");
+        b.classList.add("visible");
+        b.scrollIntoView({ behavior: "smooth", block: "start" });
+        etat._bilan = true; sauver();
+        try { localStorage.setItem("traversees-chapitre-questionnaire", "fini"); } catch (e) {}
+      }
+      document.getElementById("btn-bilan").addEventListener("click", bilan);
+      if (etat._bilan) { QCM.forEach((_, i) => corrigerQ(i)); corrigerCauses(); }
+
+      // ---------- Remettre ses réponses ----------
+      document.getElementById("btn-imprimer").addEventListener("click", () => { if (!etat._bilan) bilan(); setTimeout(() => window.print(), 300); });
+      function texte() {
+        const L = [];
+        L.push("TRAVERSÉES · QUESTIONNAIRE", "Nom : " + (etat.nom || ""), "Groupe : " + (etat.groupe || ""), "");
+        L.push("1. CE QUE VOUS AVEZ VU");
+        let bons = 0;
+        QCM.forEach((x, i) => { const c = etat["qcm" + i]; if (c === x.b) bons++; L.push("1." + (i + 1) + " " + x.q, "   → " + (c === undefined ? "(sans réponse)" : x.r[c]) + (c === undefined ? "" : c === x.b ? "  ✓" : "  ✗")); });
+        L.push("Score : " + bons + " / " + QCM.length, "", "2. POURQUOI SONT-ILS PARTIS ?");
+        PERSONNES.forEach((p) => { const cs = CAUSES.filter(([c]) => etat["cause_" + p.id + "_" + c]).map(([, t]) => t); L.push(p.nom + " : " + (cs.join(", ") || "(rien coché)")); });
+        const champ = (n, t, k) => { L.push(n + " " + t, (etat[k] || "(sans réponse)").trim(), ""); };
+        L.push("");
+        champ("2.2", "Cause la plus fréquente :", "causes_texte");
+        L.push("3. CE QUE VOUS AVEZ VÉCU");
+        champ("3.1", "Le moment le plus marquant :", "moment");
+        L.push("3.2 Le formulaire : " + ({ oui: "j'ai signé", non: "je n'ai pas signé", rien: "je n'ai pas choisi à temps" }[etat.signe] || "(sans réponse)"));
+        champ("", "Pourquoi :", "signe_pourquoi");
+        champ("3.3", "Aider quelqu'un :", "aide");
+        champ("3.4", "Des personnages fictifs :", "fiction");
+        L.push("4. PRENDRE POSITION");
+        champ("4.1", "Position :", "position"); champ("4.2", "Argument 1 :", "argument1"); champ("4.3", "Argument 2 :", "argument2"); champ("4.4", "Contre-argument et réponse :", "nuance");
+        L.push("5. AVANT, ET MAINTENANT");
+        ECHELLES.forEach((x) => L.push(x.t + "  avant : " + (etat["echelle_" + x.id + "_avant"] || "–") + " / 5 · maintenant : " + (etat["echelle_" + x.id + "_apres"] || "–") + " / 5"));
+        champ("5.4", "Une question que je me pose encore :", "question_ouverte");
+        return L.join("\n");
+      }
+      const notif = document.getElementById("notification");
+      const notifier = (t) => { notif.textContent = t; notif.classList.add("visible"); setTimeout(() => notif.classList.remove("visible"), 2600); };
+      document.getElementById("btn-copier").addEventListener("click", async () => {
+        const t = texte();
+        try { await navigator.clipboard.writeText(t); notifier("Réponses copiées : collez-les dans un courriel ou un document."); }
+        catch (e) {
+          const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); notifier("Réponses copiées."); } catch (e2) { notifier("La copie n'a pas marché : utilisez « Imprimer »."); }
+          ta.remove();
+        }
+      });
+      document.getElementById("btn-effacer").addEventListener("click", () => {
+        if (!confirm("Effacer toutes vos réponses de ce navigateur ?")) return;
+        try { localStorage.removeItem(CLE); } catch (e) {}
+        location.reload();
+      });
+
+      // Sortie en fondu, comme sur le reste du site
+      document.querySelectorAll("a.retour").forEach((a) => a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault(); document.body.classList.add("sortie"); setTimeout(() => { location.href = a.href; }, 900);
+      }));
+      window.addEventListener("pageshow", (e) => { if (e.persisted) document.body.classList.remove("sortie"); });
+    })();
+  </script>
+</body>
+</html>
