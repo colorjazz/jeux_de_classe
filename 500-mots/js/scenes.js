@@ -252,7 +252,7 @@ window.Mots500 = (function () {
     opts = opts || {};
     return R.haute
       ? new THREE.MeshStandardMaterial(Object.assign({ color: couleur, roughness: 0.85, metalness: 0 }, opts))
-      : new THREE.MeshLambertMaterial(Object.assign({ color: couleur }, opts.map ? { map: opts.map } : {}, opts.transparent ? { transparent: true, opacity: opts.opacity, side: opts.side } : {}));
+      : new THREE.MeshLambertMaterial(Object.assign({ color: couleur }, opts.map ? { map: opts.map } : {}, opts.side !== undefined ? { side: opts.side } : {}, opts.transparent ? { transparent: true, opacity: opts.opacity } : {}));
   }
   function plan(w, h, mat, x, y, z, rx, ry) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
@@ -603,7 +603,7 @@ window.Mots500 = (function () {
     scene.fog = new THREE.Fog(0xe8dcc4, 30, 120);
     R.renderer.toneMappingExposure = 1.15;
     // Sol : terre battue, une dalle de béton devant la maison
-    const terre = toile(256, 256, (c) => { c.fillStyle = "#a88a64"; c.fillRect(0, 0, 256, 256); bruit(c, 256, 256, 5000, () => `rgba(${110 + Math.random() * 60},${80 + Math.random() * 50},${50 + Math.random() * 30},0.55)`, 2); }, [8, 8]);
+    const terre = toile(256, 256, (c) => { c.fillStyle = "#a88a64"; c.fillRect(0, 0, 256, 256); bruit(c, 256, 256, 4000, () => { const v = 120 + Math.random() * 50; return `rgba(${v},${v * 0.8},${v * 0.58},0.35)`; }, 2); bruit(c, 256, 256, 300, () => "rgba(70,55,40,0.3)", 3); }, [8, 8]);
     plan(60, 60, materiau(0xffffff, { map: terre, roughness: 1 }), 0, 0, 0, -Math.PI / 2);
     boite(7.4, 0.06, 2.4, 0xb8b4aa, -2.5, 0.03, -0.9);
     // Les murs de la cour, peints, fissurés ; le portail vert
@@ -627,7 +627,7 @@ window.Mots500 = (function () {
     P.maille(new THREE.CylinderGeometry(0.5, 0.5, 1.1, 14), 0x1a1a1a, groupe, -5.2, 3.55, -5.6);
     // Le garage de Jean-Marc : un toit de tôle sur quatre poteaux, l'établi, le panneau d'outils, la moto
     tole(4.6, 4.4, 4.4, 2.6, -3.4); [[2.2, -1.3], [6.6, -1.3], [2.2, -5.5], [6.6, -5.5]].forEach(([x, z]) => P.maille(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 6), 0x3a3a3a, groupe, x, 1.3, z));
-    boite(2.4, 0.9, 0.7, 0x6a4a2a, 4.6, 0.45, -5.9 + 0.6); boite(2.5, 0.06, 0.8, 0x4a3420, 4.6, 0.92, -5.3);
+    boite(1.5, 0.9, 0.7, 0x6a4a2a, 3.6, 0.45, -5.3); boite(1.6, 0.06, 0.8, 0x4a3420, 3.6, 0.92, -5.3);
     // Le panneau : contreplaqué, contours au feutre, outils
     const pan = toile(512, 256, (c) => { c.fillStyle = "#c8a878"; c.fillRect(0, 0, 512, 256); bruit(c, 512, 256, 800, () => "rgba(120,90,50,0.3)", 2); c.strokeStyle = "#1a1a1a"; c.lineWidth = 4;
       [[60, 40, 30, 160], [130, 40, 40, 150], [210, 50, 24, 140], [270, 40, 50, 120], [350, 40, 30, 170], [420, 60, 22, 120], [470, 40, 24, 90]].forEach(([x, y, w, h]) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.stroke(); }); });
@@ -643,8 +643,8 @@ window.Mots500 = (function () {
     for (let k = 0; k < 3; k++) P.maille(new THREE.TorusGeometry(0.32, 0.12, 8, 16), 0x141414, groupe, 6.1, 0.12 + k * 0.24, -2.2).rotation.x = Math.PI / 2;
     [[5.6, -1.8], [5.9, -1.7], [2.8, -5.0]].forEach(([x, z], i) => P.maille(new THREE.CylinderGeometry(0.12, 0.12, 0.34, 10), [0x2a5aa8, 0xc02020, 0x2a7a3a][i], groupe, x, 0.17, z));
     // La lampe rechargeable, sur l'établi (allumée la nuit)
-    const lampe = emissif(new THREE.BoxGeometry(0.16, 0.1, 0.08), 0xffffff, 0.1, groupe, 3.8, 1.0, -5.2);
-    const led = new THREE.PointLight(0xeaf2ff, 0, 7, 1.6); led.position.set(3.8, 1.3, -5.0); groupe.add(led);
+    const lampe = emissif(new THREE.BoxGeometry(0.16, 0.1, 0.08), 0x8a8a8a, 0.4, groupe, 3.4, 1.0, -5.2);
+    const led = new THREE.PointLight(0xeaf2ff, 0, 7, 1.6); led.position.set(3.4, 1.3, -5.0); groupe.add(led);
     if (R.haute) { led.castShadow = true; led.shadow.mapSize.set(512, 512); }
     // Le manguier, la table, les cahiers, le ballon, la corde à linge
     P.maille(new THREE.CylinderGeometry(0.22, 0.32, 2.4, 8), 0x5a4030, groupe, -3.6, 1.2, 2.6);
@@ -765,7 +765,7 @@ window.Mots500 = (function () {
     d.portail.position.x = -1.6;
     mel.racine.visible = false; vs.racine.visible = false;
     nd.x = 2.4; nd.z = -1.4; nd.cible = "debout"; nd.cap = Math.PI + 0.6; nd.but = null;
-    jm.x = 4.6; jm.z = -5.7; jm.cap = Math.PI; jm.cible = "debout"; jm.but = null;
+    jm.x = 5.1; jm.z = -5.75; jm.cap = Math.PI; jm.cible = "debout"; jm.but = null;
     const ach = personnage("acheteur", 5.8, -3.6, -Math.PI / 2 - 0.4, "chaise");
     const sac = boite(0.5, 0.35, 0.3, 0x3a3a30, 5.4, 0.18, -3.4);
     placerJoueur(0.4, 0.8, regarder(0.4, 0.8, 4.6, -5.5), -0.1, 1);
