@@ -294,7 +294,7 @@ window.Mots500 = (function () {
     c.fillStyle = "#f7f4ea"; c.fillRect(0, 0, L, H);
     // Lignes bleues, marge rouge
     c.strokeStyle = "rgba(90,130,200,0.45)"; c.lineWidth = 2;
-    for (let y = 190; y < H - 30; y += 46) { c.beginPath(); c.moveTo(0, y); c.lineTo(L, y); c.stroke(); }
+    for (let y = 190; y < H - 30; y += 62) { c.beginPath(); c.moveTo(0, y); c.lineTo(L, y); c.stroke(); }
     c.strokeStyle = "rgba(220,80,90,0.6)"; c.beginPath(); c.moveTo(118, 0); c.lineTo(118, H); c.stroke();
     // Trous de reliure
     c.fillStyle = "#d8d4c8"; [160, 580, 1000].forEach((y) => { c.beginPath(); c.arc(48, y, 16, 0, 7); c.fill(); });
@@ -302,25 +302,25 @@ window.Mots500 = (function () {
     let reste = copie.ecrit;
     c.fillStyle = "#1c2f7a"; c.textBaseline = "alphabetic";
     let x = 140, y = 0, ligne = 0;
-    const lignes = [190 + 46 * 3, 190 + 46 * 5];
+    const lignes = [190 + 62 * 3, 190 + 62 * 5];
     copie.boite = null;
     for (const m of copie.mots) {
       if (reste <= 0) break;
       const t = m.t.slice(0, Math.max(0, reste)); reste -= m.t.length;
-      if (m.zone === "entete") { c.font = "30px " + ECRITURE; c.fillText(t, 560, 70 + m.ligne * 40); continue; }
-      if (m.zone === "titre") { c.font = "38px " + ECRITURE; const w = c.measureText(m.t).width; c.fillText(t, (L - w) / 2 + 40, 190 + 46 * 2 - 8); continue; }
+      if (m.zone === "entete") { c.font = "34px " + ECRITURE; c.fillText(t, 520, 62 + m.ligne * 42); continue; }
+      if (m.zone === "titre") { c.font = "48px " + ECRITURE; const w = c.measureText(m.t).width; c.fillText(t, Math.max(130, (L - w) / 2 + 40), 190 + 62 * 2 - 10); continue; }
       // Le texte, avec retour à la ligne mot à mot
-      c.font = "36px " + ECRITURE;
+      c.font = "50px " + ECRITURE;
       if (!y) { y = lignes[0] - 8; x = 150; }
       const morceaux = t.split(/(\s+)/);
       for (const mo of morceaux) {
         const w = c.measureText(mo).width;
-        if (x + w > L - 40 && mo.trim()) { ligne++; x = 140; y += 46; }
+        if (x + w > L - 40 && mo.trim()) { ligne++; x = 140; y += 62; }
         if (m.cible && mo.trim()) {
           // Le mot qui ne tient pas : il clignote doucement, puis il est raturé
           const a = copie.clignote ? 0.55 + 0.45 * Math.abs(Math.sin(temps * 3)) : 1;
           c.fillStyle = `rgba(28,47,122,${a})`; c.fillText(mo, x, y); c.fillStyle = "#1c2f7a";
-          copie.boite = { x, y: y - 30, w, h: 38 };
+          copie.boite = { x, y: y - 42, w, h: 52 };
         } else c.fillText(mo, x, y);
         x += w;
       }
@@ -337,7 +337,7 @@ window.Mots500 = (function () {
       c.stroke();
       if (copie.rature >= 1) { c.lineWidth = 2.6; c.beginPath(); c.moveTo(b.x - 6, b.y + b.h / 2); c.lineTo(b.x + b.w + 6, b.y + b.h / 2 - 3); c.stroke(); }
     }
-    if (copie.remplace && copie.boite) { c.font = "32px " + ECRITURE; c.fillStyle = "#1c2f7a"; c.fillText(copie.remplace, copie.boite.x + 6, copie.boite.y - 6); }
+    if (copie.remplace && copie.boite) { c.font = "44px " + ECRITURE; c.fillStyle = "#1c2f7a"; c.fillText(copie.remplace, copie.boite.x + 6, copie.boite.y - 6); }
     copie.texture.needsUpdate = true;
   }
   // Écrire le texte, caractère par caractère, avec le bruit du stylo
@@ -451,9 +451,9 @@ window.Mots500 = (function () {
     // Sur le pupitre de Kervens : la copie, un stylo, un étui ; son sac par terre
     preparerCopie();
     copie.mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.216, 0.279), new THREE.MeshStandardMaterial({ map: copie.texture, roughness: 0.9 }));
-    copie.mesh.rotation.set(-Math.PI / 2, 0, 0.06); copie.mesh.position.set(PUPITRE.x - 0.02, 0.757, PUPITRE.z + 0.03); groupe.add(copie.mesh);
+    copie.mesh.rotation.set(-Math.PI / 2, 0, 0.06); copie.mesh.position.set(PUPITRE.x - 0.01, 0.757, PUPITRE.z + 0.1); groupe.add(copie.mesh);
     P.maille(new THREE.CylinderGeometry(0.005, 0.005, 0.14, 8), 0x1c2f7a, groupe, PUPITRE.x + 0.13, 0.762, PUPITRE.z + 0.06).rotation.set(Math.PI / 2, 0, 0.5);
-    boite(0.2, 0.04, 0.07, 0x2a2a2a, PUPITRE.x - 0.2, 0.775, PUPITRE.z - 0.15);
+    boite(0.18, 0.035, 0.06, 0x3a3a46, PUPITRE.x - 0.24, 0.773, PUPITRE.z - 0.12).rotation.y = 0.3;
     boite(0.3, 0.38, 0.16, 0x1a3a2a, PUPITRE.x + 0.4, 0.19, PUPITRE.z + 0.5);
     objet("affiche_plan", null, -4.9, 1.7, -2.6);
     objet("fenetre", null, 4.9, 1.6, 0.6);
@@ -483,7 +483,7 @@ window.Mots500 = (function () {
   }
   // Se pencher sur sa copie (la caméra descend et avance), ou se redresser
   function pencher(oui, duree) {
-    const a = { y: joueur.yeux, z: joueur.z, t: K.etat.tangage }, b = oui ? { y: 1.0, z: OEIL.z - 0.18, t: -1.12 } : { y: OEIL.y, z: OEIL.z, t: -0.15 };
+    const a = { y: joueur.yeux, z: joueur.z, t: K.etat.tangage }, b = oui ? { y: 1.08, z: OEIL.z - 0.08, t: -1.02 } : { y: OEIL.y, z: OEIL.z, t: -0.15 };
     const t0 = temps; duree = duree || 1.2;
     return new Promise((r) => {
       const pas = () => {
@@ -831,8 +831,8 @@ window.Mots500 = (function () {
     copie.ecrit = copie.total; copie.rature = 1; copie.remplace = ""; dessinerCopie();
     const gagnon = personnage("gagnon", 2.85, 0.0, 0, "debout");
     tourner(gagnon, OEIL.x, OEIL.z);
-    placerJoueur(OEIL.x, OEIL.z - 0.18, 0.12, -1.12, 1); joueur.yeux = 1.0;
-    zoneJoueur(OEIL.x, OEIL.x, OEIL.z - 0.18, OEIL.z - 0.18);
+    placerJoueur(OEIL.x, OEIL.z - 0.08, 0.12, -1.02, 1); joueur.yeux = 1.08;
+    zoneJoueur(OEIL.x, OEIL.x, OEIL.z - 0.08, OEIL.z - 0.08);
     A.reinitialiser();
     ambianceClasse = A.classe();
     majTableau = (dt) => {
