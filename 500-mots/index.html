@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>500 mots · Chapitre 1</title>
+  <link rel="stylesheet" href="../frontiere-mexique/css/style.css">
+  <link rel="stylesheet" href="../chapitre-2/css/ch2.css">
+  <style>
+    #objectif { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 6; max-width: min(640px, calc(100% - 32px));
+      padding: 8px 16px; font-family: system-ui, sans-serif; font-size: 14px; letter-spacing: 0.03em; line-height: 1.45; text-align: center;
+      color: #e9e3d6; background: rgba(10, 20, 35, 0.72); border-left: 2px solid #6aa0d8; opacity: 0; transition: opacity 0.6s; pointer-events: none; text-wrap: balance; }
+    #objectif.visible { opacity: 1; }
+    #choix { display: none; }
+    .titre-copie { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: #c8b48c; }
+  </style>
+</head>
+<body>
+  <section id="accueil" class="ecran visible">
+    <div class="carte">
+      <p class="chapitre">Chapitre 1 · La situation initiale</p>
+      <h1 class="titre-copie">500 mots</h1>
+      <p class="sous">Une période de français à Montréal-Nord. Sous chaque rature, un souvenir.</p>
+      <p class="inspiration">Une expérience de la série <em>Traversées</em></p>
+      <div class="avertissement">
+        <p><strong>Avant de commencer</strong></p>
+        <ul>
+          <li>Durée : environ 8 minutes.</li>
+          <li>Vous êtes Kervens, 16 ans, arrivé d'Haïti il y a neuf mois. Le prof de français demande de raconter « le voyage qui vous a le plus marqué ».</li>
+          <li>L'histoire parle de violence armée (entendue, jamais montrée) et de la peur de quitter sa maison.</li>
+          <li><strong>Si vous avez vécu un parcours semblable, vous pouvez choisir une autre activité, sans avoir à vous justifier.</strong></li>
+          <li>Les personnages parlent créole et français. Tout est sous-titré.</li>
+          <li>Regardez autour de vous avec la souris ; dans les souvenirs, marchez avec Z Q S D ou les flèches. La touche <kbd>E</kbd> sert à regarder un objet ou à faire un geste.</li>
+          <li>Pause à tout moment : bouton <strong>Pause</strong> en haut à droite, touche <kbd>P</kbd> ou <kbd>Échap</kbd>.</li>
+          <li class="si-tactile">Sur téléphone : tenez-le à l'horizontale.</li>
+        </ul>
+      </div>
+      <div class="casque">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <p>Mettez vos <strong>écouteurs</strong>. Le son est en 3D.</p>
+      </div>
+      <fieldset class="langue">
+        <legend>Sous-titres</legend>
+        <label><input type="radio" name="st" value="fr" checked> Français</label>
+        <label><input type="radio" name="st" value="en"> English</label>
+      </fieldset>
+      <button id="btn-entrer">Je suis prêt·e</button>
+    </div>
+  </section>
+
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="carte-lieu"><p class="lieu"></p><p class="moment"></p></div>
+  <div id="sous-titre"><div class="st-nom"></div><div class="st-original"></div><div class="st-trad"></div></div>
+  <div id="invite"></div>
+  <div id="objectif" aria-live="polite"></div>
+  <section id="choix"><div class="carte"><p class="question"></p><div class="options"></div></div></section>
+  <div id="fiche" class="fiche"><p class="nom"></p><p class="texte"></p><p class="contexte"></p><p class="fermer">E ou clic pour fermer</p></div>
+  <div id="aide">
+    <span class="souris">Cliquez pour regarder autour de vous</span>
+    <span class="doigt">Joystick à gauche pour marcher · glissez le doigt pour regarder</span>
+    <span class="clavier">Souris pour regarder · Z Q S D pour marcher (dans les souvenirs) · E pour regarder ou agir · P pour la pause</span>
+  </div>
+  <div id="tactile" aria-hidden="true">
+    <div id="joystick"><div id="joystick-bouton"></div></div>
+    <button id="btn-action" tabindex="-1">Agir</button>
+  </div>
+  <div id="voile"></div>
+
+  <button id="btn-pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button>
+  <section id="pause" class="ecran" aria-live="polite">
+    <div class="carte">
+      <h2>Pause</h2>
+      <p>Prenez le temps qu'il faut.</p>
+      <button id="btn-reprendre">Reprendre</button>
+      <button id="btn-quitter" class="discret visible">Recommencer depuis le début</button>
+    </div>
+  </section>
+
+  <section id="fin" class="ecran">
+    <div id="fin-texte"></div>
+    <div class="actions">
+      <button id="btn-recommencer" class="discret">Recommencer</button>
+    </div>
+  </section>
+
+  <script src="../vendor/three.min.js"></script>
+  <script src="../vendor/three-postprocess.min.js"></script>
+  <script src="js/contenu.js"></script>
+  <script src="../commun/audio.js"></script>
+  <script src="../commun/personnages.js"></script>
+  <script src="../commun/rendu.js"></script>
+  <script src="../commun/controles.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

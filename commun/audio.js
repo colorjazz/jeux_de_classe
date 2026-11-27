@@ -602,6 +602,103 @@ window.Audio3D = (function () {
     o.connect(f).connect(g).connect(p); o.start(); o.stop(t() + 0.16);
   }
 
+  // ---------- 500 mots ----------
+  // Le stylo qui gratte le papier : un souffle aigu, irrégulier. regler(0..1) le fait enfler.
+  function grattement() {
+    const n = sourceBruit("blanc");
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 3800; f.Q.value = 0.9;
+    const g = ctx.createGain(); g.gain.value = 0;
+    const lfo = ctx.createOscillator(); lfo.type = "sawtooth"; lfo.frequency.value = 7;
+    const lg = ctx.createGain(); lg.gain.value = 0; lfo.connect(lg).connect(g.gain);
+    n.connect(f).connect(g).connect(master); n.start(); lfo.start();
+    const r = arreteur([n, lfo], g);
+    r.regler = (v, d) => {
+      rampe(g.gain, 0.05 + v * 0.5, d || 0.3); rampe(lg.gain, 0.04 + v * 0.3, d || 0.3);
+      f.frequency.setTargetAtTime(3800 - v * 2600, t(), 0.4); lfo.frequency.setTargetAtTime(7 + v * 9, t(), 0.4);
+    };
+    return r;
+  }
+  // Un trait de stylo, bref (en écrivant).
+  function trait(force) {
+    if (!ctx) return;
+    const n = ctx.createBufferSource(); n.buffer = bruitBuffer;
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 3000 + Math.random() * 1500; f.Q.value = 1.2;
+    const g = ctx.createGain(); const d = 0.04 + Math.random() * 0.08;
+    g.gain.setValueAtTime(0, t()); g.gain.linearRampToValueAtTime(0.06 * (force || 1), t() + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t() + d);
+    n.connect(f).connect(g).connect(master); n.start(t(), Math.random() * 3, d + 0.02);
+  }
+  // L'ambiance d'une classe : ventilation, murmure lointain, quelques bruits de chaise.
+  function classe() {
+    const n = sourceBruit("brun");
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 420;
+    const g = ctx.createGain(); g.gain.value = 0;
+    n.connect(f).connect(g).connect(master); n.start();
+    const m = sourceBruit("rose");
+    const fm = ctx.createBiquadFilter(); fm.type = "bandpass"; fm.frequency.value = 700; fm.Q.value = 1.4;
+    const gm = ctx.createGain(); gm.gain.value = 0.0;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.23; const lg = ctx.createGain(); lg.gain.value = 0.03; lfo.connect(lg).connect(gm.gain);
+    m.connect(fm).connect(gm).connect(g); m.start(); lfo.start();
+    rampe(g.gain, 0.22, 2); rampe(gm.gain, 0.05, 2);
+    let actif = true;
+    const chaise = () => {
+      if (!actif) return;
+      if (!sons.silence) {
+        const o = ctx.createOscillator(); o.type = "sawtooth"; const d0 = t();
+        o.frequency.setValueAtTime(120 + Math.random() * 80, d0); o.frequency.linearRampToValueAtTime(60 + Math.random() * 60, d0 + 0.35);
+        const fc = ctx.createBiquadFilter(); fc.type = "bandpass"; fc.frequency.value = 900; fc.Q.value = 3;
+        const gc = ctx.createGain(); gc.gain.setValueAtTime(0, d0); gc.gain.linearRampToValueAtTime(0.025, d0 + 0.05); gc.gain.linearRampToValueAtTime(0, d0 + 0.4);
+        const pc = panner((Math.random() - 0.5) * 8, 0.3, (Math.random() - 0.5) * 8); pc.connect(master);
+        o.connect(fc).connect(gc).connect(pc); o.start(d0); o.stop(d0 + 0.45);
+      }
+      setTimeout(chaise, 5000 + Math.random() * 9000);
+    };
+    setTimeout(chaise, 3000);
+    const r = arreteur([n, m, lfo], g);
+    const arr = r.arreter; r.arreter = (d) => { actif = false; arr(d); };
+    r.murmure = (v, d) => rampe(gm.gain, v, d || 1);
+    return r;
+  }
+  // La cloche de l'école.
+  function cloche() {
+    if (!ctx) return;
+    const d0 = t();
+    [880, 1320].forEach((fr, i) => {
+      const o = ctx.createOscillator(); o.type = "square"; o.frequency.value = fr;
+      const fl = ctx.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 2400;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, d0); g.gain.linearRampToValueAtTime(0.03 / (i + 1), d0 + 0.05); g.gain.setValueAtTime(0.03 / (i + 1), d0 + 2.4); g.gain.linearRampToValueAtTime(0, d0 + 2.6);
+      const am = ctx.createOscillator(); am.frequency.value = 24; const ag = ctx.createGain(); ag.gain.value = 0.015; am.connect(ag).connect(g.gain);
+      o.connect(fl).connect(g).connect(master); o.start(d0); o.stop(d0 + 2.7); am.start(d0); am.stop(d0 + 2.7);
+    });
+  }
+  // Des rafales au loin : claquements secs et brefs, étouffés par la distance, avec un écho.
+  function rafales(x, z, nombre) {
+    if (!ctx) return;
+    const p = panner(x, 3, z); p.refDistance = 12; p.connect(master);
+    let d0 = t();
+    for (let k = 0; k < (nombre || 6); k++) {
+      [0, 0.18].forEach((echo, e) => {
+        const n = ctx.createBufferSource(); n.buffer = bruitBuffer;
+        const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = e ? 600 : 1400;
+        const g = ctx.createGain(); const v = e ? 0.12 : 0.4;
+        g.gain.setValueAtTime(v, d0 + echo); g.gain.exponentialRampToValueAtTime(0.001, d0 + echo + 0.12);
+        n.connect(f).connect(g).connect(p); n.start(d0 + echo, Math.random() * 3, 0.15);
+      });
+      d0 += 0.09 + Math.random() * 0.14 + (Math.random() < 0.25 ? 0.6 : 0);
+    }
+  }
+  // Une génératrice, chez un voisin (ronronnement régulier).
+  function generatrice(x, z) {
+    const p = panner(x, 0.8, z); p.refDistance = 3;
+    const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = 54;
+    const o2 = ctx.createOscillator(); o2.type = "square"; o2.frequency.value = 27;
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 320;
+    const g = ctx.createGain(); g.gain.value = 0;
+    const g2 = ctx.createGain(); g2.gain.value = 0.4; o2.connect(g2).connect(f);
+    o.connect(f).connect(g).connect(p).connect(master); o.start(); o2.start();
+    rampe(g.gain, 0.12, 2);
+    return arreteur([o, o2], g);
+  }
+
   // Volume général (fondus entre les tableaux)
   function volumeGeneral(v, d) { if (master) rampe(master.gain, v, d || 1); }
   function reinitialiser() { sons.silence = false; if (master) { master.gain.cancelScheduledValues(t()); master.gain.setValueAtTime(0.9, t()); } }
@@ -688,6 +785,14 @@ window.Audio3D = (function () {
     // Chapitre 4
     agent_bureau: { genre: "m", rang: 1, pitch: 0.85, rate: 1.05, anglais: true },
     agente:       { genre: "f", rang: 0, pitch: 1.0,  rate: 1.1,  anglais: true },
+    // 500 mots
+    gagnon:   { genre: "m", rang: 0, pitch: 1.0,  rate: 1.05, francais: true },
+    sam:      { genre: "m", rang: 1, pitch: 1.15, rate: 1.1,  francais: true },
+    nadege:   { genre: "f", rang: 0, pitch: 1.0,  rate: 0.95 },
+    jeanmarc: { genre: "m", rang: 2, pitch: 0.85, rate: 0.92 },
+    melodie:  { genre: "f", rang: 1, pitch: 1.55, rate: 1.0 },
+    voisin:   { genre: "m", rang: 3, pitch: 0.95, rate: 1.1 },
+    acheteur: { genre: "m", rang: 4, pitch: 0.8,  rate: 0.95 },
   };
   // Le ton modifie débit, hauteur et volume.
   const TONS = {
@@ -715,11 +820,12 @@ window.Audio3D = (function () {
     };
     const es = choisir(/^es/i), en = choisir(/^en[-_]US/i).concat(choisir(/^en/i));
     const fr = choisir(/^fr/i);
+    const frCA = fr.filter((v) => /CA/i.test(v.lang)).concat(fr.filter((v) => !/CA/i.test(v.lang))); // voix québécoise d'abord
     voixFrancaises = { m: fr.find((v) => genre(v) === "m") || fr[0] || null, f: fr.find((v) => genre(v) === "f") || fr[0] || null };
     voixParPersonnage = {};
     for (const qui in PERSONNAGES) {
       const c = PERSONNAGES[qui];
-      const liste = c.anglais ? en : es;
+      const liste = c.anglais ? en : c.francais ? frCA : es;
       if (!liste.length) continue;
       const memeGenre = liste.filter((v) => genre(v) === c.genre);
       const neutres = liste.filter((v) => genre(v) === "?");
@@ -765,7 +871,7 @@ window.Audio3D = (function () {
     if (!window.speechSynthesis) return 0;
     const c = PERSONNAGES[qui] || PERSONNAGES.julio;
     const u = new SpeechSynthesisUtterance(texte);
-    u.lang = c.anglais ? "en-US" : "es-MX";
+    u.lang = c.anglais ? "en-US" : c.francais ? "fr-CA" : "es-MX";
     let v = voixParPersonnage[qui];
     // Créole haïtien : aucune voix de navigateur ; une voix française en est plus proche que l'espagnol.
     if (opts.langue === "ht") { v = voixFrancaises[c.genre] || null; u.lang = "fr-FR"; }
@@ -821,7 +927,7 @@ window.Audio3D = (function () {
     setFatigue, setPeur, coeur, helicoptere, positionHelico, moteur, positionMoteur,
     voiture, positionVoiture, voitureFin, coyotes, echelon, gorgees, espoir, espoirCouper,
     tension, setVent, pause, reprise, prechargerVoix, voixUtilisees,
-    clim, claquement, froissement, bip, gache, comal, rue, moto, ventSec, neon, sonnerie, volumeGeneral, reinitialiser, chargerSon, sonPret, jouerSon, coupure, pluie, riviere, tonnerre,
+    clim, claquement, froissement, bip, gache, grattement, trait, classe, cloche, rafales, generatrice, comal, rue, moto, ventSec, neon, sonnerie, volumeGeneral, reinitialiser, chargerSon, sonPret, jouerSon, coupure, pluie, riviere, tonnerre,
     enregistrementsCharges: () => Object.keys(enregistrements),
     auditeur, parler, silence, nappe, toutCouper,
   };
