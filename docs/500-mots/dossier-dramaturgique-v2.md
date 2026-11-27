@@ -4,6 +4,8 @@
 
 Personnages fictifs, composés à partir de parcours réels.
 
+> **Mise à jour :** les règles de l'Entente sur les tiers pays sûrs et la date de fin du TPS haïtien ont été vérifiées dans les textes officiels (section 6). L'histoire tient.
+>
 > **Changements par rapport à la version 1.** (1) La traversée se fait en deux temps : un *kanntè* d'Haïti aux Bahamas, puis le pneumatique d'un passeur des Bahamas à la Floride. (2) À Lacolle, deux tensions distinctes : la tante qui ne répond pas (pour la mère et les enfants), puis le père qui n'a pas de proche admissible… sauf son frère, dont il faut prouver le lien avec un acte de naissance abîmé par la mer. (3) Une scène finale, le lendemain, qui change selon la copie remise. (4) Des gestes pour le joueur dans chaque souvenir. (5) Les faits datés sont marqués **[à vérifier]** et rassemblés en fin de dossier.
 
 ---
@@ -127,7 +129,7 @@ Kervens écrit : *« Nous avons habité deux ans en Floride. »* Le joueur ratur
 
 **Sous la rature : la Floride, 2024 – janvier 2026.** Lumière blanche, asphalte brûlant, climatiseur mural qui vibre. Trois moments courts :
 
-1. **L'appartement.** Deux pièces au-dessus d'une buanderie. Jean-Marc revient du garage, les mains noires, fier : il a un permis de travail grâce au statut de protection temporaire (TPS). Mélodie dessine la mer en noir. Une autre soirée : à la télévision, en anglais, on annonce la fin du TPS pour les Haïtiens. Le lendemain, le patron du garage rend son permis à Jean-Marc : il ne peut plus l'employer **[à vérifier : calendrier exact de la fin du TPS haïtien et décisions des tribunaux en 2025-2026]**.
+1. **L'appartement.** Deux pièces au-dessus d'une buanderie. Jean-Marc revient du garage, les mains noires, fier : il a un permis de travail grâce au statut de protection temporaire (TPS). Mélodie dessine la mer en noir. Une autre soirée : à la télévision, en anglais, on annonce la fin du TPS pour les Haïtiens. Le lendemain, le patron du garage rend son permis à Jean-Marc : il ne peut plus l'employer. *(Vérifié : la fin du TPS haïtien a été publiée au Federal Register le 28 novembre 2025 ; elle prend effet le 3 février 2026 à 23 h 59. La famille part donc juste avant cette date, ce qui place bien Lacolle en février 2026.)*
 
 2. **L'épicerie.** Nadège et Kervens comptent leurs billets en créole devant la caisse : du riz, du lait, des bananes plantains. Derrière eux, un homme s'énerve.
 > **Le client :** Speak English. This is America. Your time here is up, you know that? Somebody should call ICE.
@@ -185,7 +187,7 @@ Long silence. Le tic-tac. Le vent sur la vitre. Kervens comprend que la frontiè
 
 Il tamponne. La main de Jean-Marc, dans sa poche, serre la clé du garage (chapitre 1). La lumière blanche du néon et de la neige fond… et redevient la feuille blanche.
 
-**Objet à regarder :** *l'affiche bilingue de l'ASFC* sur les demandes d'asile, à côté du guichet. Contexte : l'Entente sur les tiers pays sûrs, les exceptions pour les membres de la famille, la fermeture du chemin Roxham le 25 mars 2023 **[à vérifier : liste exacte des liens familiaux admissibles et statut exigé du proche au Canada]**.
+**Objet à regarder :** *l'affiche bilingue de l'ASFC* sur les demandes d'asile, à côté du guichet. Contexte : l'Entente sur les tiers pays sûrs, les exceptions pour les membres de la famille, la fermeture du chemin Roxham le 25 mars 2023. *(Vérifié dans le Règlement, voir la section 6 : la sœur, la tante et le frère comptent ; la belle-sœur, non.)*
 
 **Retour en classe.** La phrase *« Puis nous sommes arrivés au Canada »* reste raturée. Kervens n'écrit rien à la place.
 
@@ -239,16 +241,22 @@ Si on préfère une fin sans exception pour le père : Ronald n'a pas répondu, 
 
 ---
 
-## 6. Faits à vérifier avant d'écrire les répliques définitives
-Le réseau de la session de rédaction n'a pas permis de consulter les sources officielles. Les points suivants doivent être vérifiés :
+## 6. Faits vérifiés, et ce qui reste à vérifier
 
-1. **Entente sur les tiers pays sûrs, exceptions familiales.** Quels liens comptent exactement (frère ? belle-sœur ?), quel statut doit avoir le proche au Canada (citoyen, résident permanent, autre ?), et comment l'ASFC vérifie le lien. Règlement sur l'immigration et la protection des réfugiés, articles 159.1 et 159.5 (laws-lois.justice.gc.ca) ; page de l'IRCC sur l'Entente (canada.ca).
-2. **Le TPS haïtien aux États-Unis.** Dates de désignation, décision de fin en 2025, décisions des tribunaux, date de fin effective. Page de l'USCIS sur le TPS pour Haïti (uscis.gov) et avis du Federal Register.
-3. **Les demandes d'asile d'Haïtiens à Lacolle en 2025-2026.** Ordres de grandeur et dates (ASFC, IRCC, Radio-Canada, La Presse).
-4. **Les délais de la CISR** pour une première audience.
+### Vérifié (sources officielles consultées en novembre 2026)
+
+**1. Les exceptions familiales de l'Entente sur les tiers pays sûrs.** *Règlement sur l'immigration et la protection des réfugiés*, articles 159.1, 159.5 et 159.6 (laws-lois.justice.gc.ca).
+- **Qui compte comme membre de la famille** (art. 159.1) : l'époux ou le conjoint de fait, le tuteur légal, l'enfant, le père, la mère, **le frère, la sœur**, le grand-père, la grand-mère, le petit-enfant, **l'oncle, la tante**, le neveu ou la nièce. **La belle-sœur n'y est pas.** Le dossier est donc juste : Nadège peut s'appuyer sur sa sœur, Kervens et Mélodie sur leur tante, Jean-Marc sur son frère Ronald, mais pas sur sa belle-sœur.
+- **Le statut exigé du proche au Canada** (art. 159.5) : citoyen canadien (Myrlande) ; résident permanent (Ronald) ; personne protégée ; personne dont le renvoi est suspendu ; demandeur d'asile adulte dont la demande a été jugée recevable ; ou titulaire adulte d'un permis de travail ou d'études.
+- **Pas d'exception « d'intérêt public » qui sauverait le père** : l'article 159.6 ne prévoit plus qu'une exception liée à la peine de mort.
+- **Une nuance à faire confirmer par un juriste ou un organisme d'aide aux réfugiés (par exemple la TCRI) :** l'article 159.5 c) compte aussi un membre de la famille adulte, au Canada, dont la demande d'asile a été jugée recevable. Une fois la demande de Nadège jugée recevable, Jean-Marc pourrait-il s'appuyer sur elle, puisqu'elle est son épouse ? Dans le doute, le dossier garde la solution la plus sûre : le frère.
+
+**2. Le TPS haïtien aux États-Unis.** Avis du Department of Homeland Security, *Federal Register*, 28 novembre 2025 (document 2025-21379) : la désignation d'Haïti est terminée, avec effet le **3 février 2026 à 23 h 59** ; l'avis remplace celui du 1er juillet 2025 et mentionne une décision d'un tribunal fédéral qui avait repoussé l'échéance. Après cette date, les Haïtiens qui avaient le TPS ne l'ont plus. **Reste à vérifier :** si un tribunal a de nouveau suspendu cette fin après novembre 2025.
+
+### Encore à vérifier
+3. **Les demandes d'asile d'Haïtiens à Lacolle en 2025-2026.** Les reportages de Radio-Canada sur l'après-Roxham existent (dossier « Fermeture du chemin Roxham »), mais aucun chiffre précis n'a pu être lu. Ne pas mettre de chiffre dans l'épilogue sans source.
+4. **Les délais de la CISR** pour une première audience : les statistiques de la Commission n'ont pas pu être lues en détail. Garder la formule prudente « peut-être deux ans, peut-être plus ».
 5. **Le créole** de toutes les répliques : à faire relire par un locuteur.
-
----
 
 ## 7. Lien avec le programme de Monde contemporain
 
