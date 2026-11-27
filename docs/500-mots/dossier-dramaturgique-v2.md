@@ -197,7 +197,7 @@ Il tamponne. La main de Jean-Marc, dans sa poche, serre la clé du garage (chapi
 **11 h 25.** Cinq minutes avant la cloche.
 > **M. Gagnon :** Relisez vos accords ! Comptez vos mots !
 
-**Les échos.** Une déneigeuse gronde dans la rue (le moteur du pneumatique). Une porte de casier claque (le joueur sursaute). Sur le téléphone de Kervens, un message de son père : *« Pa gen nouvèl pou pèmi travay la. M ap travay aswè a. »* (*Pas de nouvelles pour le permis de travail. Je travaille ce soir.*) Une notification de nouvelles : *« Capacité d'accueil : nouveau débat à l'Assemblée nationale. »* L'audience devant la Commission n'a pas encore de date. Myrlande a dit : « peut-être deux ans, peut-être plus » **[à vérifier : délais actuels de la CISR]**.
+**Les échos.** Une déneigeuse gronde dans la rue (le moteur du pneumatique). Une porte de casier claque (le joueur sursaute). Sur le téléphone de Kervens, un message de son père : *« Pa gen nouvèl pou pèmi travay la. M ap travay aswè a. »* (*Pas de nouvelles pour le permis de travail. Je travaille ce soir.*) Une notification de nouvelles : *« Capacité d'accueil : nouveau débat à l'Assemblée nationale. »* L'audience devant la Commission n'a pas encore de date. Myrlande a dit : « environ trois ans, qu'ils disent ». *(Estimation d'IRCC en avril 2026 pour une nouvelle demande.)*
 
 **Le choix du joueur.** Deux feuilles sur le pupitre, côte à côte. Pas de bonne ni de mauvaise réponse.
 1. **La copie propre** (290 mots) : *« Je m'appelle Kervens. L'hiver dernier, je suis venu au Québec avec ma famille. C'était la première fois que je voyais la neige… »* On se protège, on reste un élève comme les autres.
@@ -232,7 +232,9 @@ Il n'y a pas de note sur la copie. Seulement : *« Merci de m'avoir fait confian
 >
 > Certains voyages ne tiennent pas en 500 mots.
 
-*(Une phrase sur le nombre de personnes qui se présentent à Lacolle pourra être ajoutée une fois le chiffre vérifié.)*
+> Entre janvier et août 2025, 11 745 Haïtiens ont demandé l'asile à la frontière terrestre canadienne : près de sept demandes sur dix, surtout à Saint-Bernard-de-Lacolle. La même année, plus de 4 100 personnes ont été renvoyées aux États-Unis en application de l'Entente.
+>
+> Aujourd'hui, une nouvelle demande d'asile attend environ trois ans avant d'être entendue.
 
 ---
 
@@ -253,9 +255,16 @@ Si on préfère une fin sans exception pour le père : Ronald n'a pas répondu, 
 
 **2. Le TPS haïtien aux États-Unis.** Avis du Department of Homeland Security, *Federal Register*, 28 novembre 2025 (document 2025-21379) : la désignation d'Haïti est terminée, avec effet le **3 février 2026 à 23 h 59** ; l'avis remplace celui du 1er juillet 2025 et mentionne une décision d'un tribunal fédéral qui avait repoussé l'échéance. Après cette date, les Haïtiens qui avaient le TPS ne l'ont plus. **Reste à vérifier :** si un tribunal a de nouveau suspendu cette fin après novembre 2025.
 
+### Données fournies par l'auteur du projet (novembre 2026) — à citer avec leur source officielle dans le guide de l'enseignant
+- **Frontière terrestre, 2025 :** 11 745 Haïtiens ont demandé l'asile entre janvier et août 2025, soit près de 69 % des 17 120 demandes terrestres, avec une forte concentration à Saint-Bernard-de-Lacolle. Sur l'année, les demandes aux frontières terrestres passent de 14 770 (2024) à 19 635 (2025), alors que l'ensemble des demandes au Canada baisse de 34 %.
+- **Renvois :** plus de 4 100 demandeurs renvoyés vers les États-Unis en 2025 en application de l'Entente.
+- **2026 :** ralentissement des arrivées terrestres (−21 % en janvier-février 2026 par rapport à 2025).
+- **Délais :** environ 3 ans estimés par IRCC en avril 2026 pour une nouvelle demande ; arriéré de la Section de la protection des réfugiés de 252 387 dossiers en septembre 2026.
+- **Calendrier légal :** la *Loi visant à renforcer le système d'immigration et la frontière du Canada* est entrée en vigueur le 26 mars 2026 (vérifications et tri avant le renvoi à la CISR). La famille passe en février 2026, avant cette date : la scène de Lacolle suit donc l'ancien déroulement, où l'agent transmet la demande recevable à la CISR.
+
 ### Encore à vérifier
-3. **Les demandes d'asile d'Haïtiens à Lacolle en 2025-2026.** Les reportages de Radio-Canada sur l'après-Roxham existent (dossier « Fermeture du chemin Roxham »), mais aucun chiffre précis n'a pu être lu. Ne pas mettre de chiffre dans l'épilogue sans source.
-4. **Les délais de la CISR** pour une première audience : les statistiques de la Commission n'ont pas pu être lues en détail. Garder la formule prudente « peut-être deux ans, peut-être plus ».
+3. **Une éventuelle suspension par un tribunal de la fin du TPS haïtien** après novembre 2025.
+4. **Les sources officielles** des chiffres ci-dessus, pour les citer.
 5. **Le créole** de toutes les répliques : à faire relire par un locuteur.
 
 ## 7. Lien avec le programme de Monde contemporain
