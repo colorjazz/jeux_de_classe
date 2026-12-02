@@ -45,3 +45,4 @@ body.cinema #grain { opacity: 0.16; }
 #fin .actions a.discret { text-decoration: none; margin-top: 24px; }
 #fin .actions .discret { opacity: 0; transition: opacity 1s; }
 #fin .actions .discret.visible { opacity: 1; }
+#fin .actions a#lien-suivant { color: var(--sable); border-bottom-color: rgba(200, 180, 140, 0.5); }

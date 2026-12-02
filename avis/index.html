@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traversées · Votre avis</title>
+  <style>
+    /* VOICE  : sobre, attentif, comme une conversation après la séance.
+       IDEA   : une fiche d'avis remise à la fin d'une expérience, une question à la fois, calme.
+       PICTURE: le formulaire lui-même, sur une seule colonne.
+       COLOUR : le noir et le sable de Traversées.
+       TYPE   : Georgia pour les questions, système pour les aides. */
+    :root { --fond: #050608; --texte: #e9e3d6; --doux: #9a9282; --sable: #c8b48c; --trait: #2a2622; --carte: #0d0e10; --bon: #8fb38a; --faux: #d08a7a; }
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { margin: 0; background: var(--fond); color: var(--texte); font-family: Georgia, "Times New Roman", serif; }
+    body { animation: apparition 1.2s ease both; transition: opacity 0.9s ease; }
+    body.sortie { opacity: 0; }
+    @keyframes apparition { from { opacity: 0; } to { opacity: 1; } }
+    main { max-width: 680px; margin: 0 auto; padding: 48px 16px 80px; }
+    .retour { display: inline-block; margin: 0 0 32px; font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.08em; color: var(--doux); text-decoration: none; border-bottom: 1px solid #3a352f; padding-bottom: 2px; }
+    .retour:hover, .retour:focus-visible { color: var(--texte); outline: none; }
+    .surtitre { margin: 0 0 6px; color: var(--doux); font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; }
+    h1 { font-weight: 400; font-size: clamp(38px, 7vw, 58px); letter-spacing: 0.04em; margin: 0 0 14px; color: var(--sable); }
+    .intro { color: #cfc8b9; line-height: 1.65; font-size: 17px; margin: 0 0 32px; text-wrap: pretty; }
+    fieldset, .bloc { border: 1px solid #1f1d1a; border-left: 2px solid #3a352f; border-radius: 3px; background: var(--carte); padding: 18px 20px; margin: 0 0 14px; }
+    legend, .q { font-size: 17px; line-height: 1.5; padding: 0; margin: 0 0 12px; text-wrap: pretty; }
+    legend { float: left; width: 100%; }
+    legend + * { clear: both; }
+    .n { color: var(--sable); font-family: system-ui, sans-serif; font-size: 13px; margin-right: 8px; }
+    .aide { margin: -4px 0 10px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--doux); line-height: 1.5; }
+    label.choix { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; line-height: 1.45; color: #d8d1c2; font-size: 15.5px; padding: 6px 0; min-height: 32px; }
+    label.choix input { accent-color: var(--sable); margin-top: 4px; flex: none; width: 18px; height: 18px; }
+    .ligne { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+    .echelle { display: flex; gap: 6px; flex-wrap: wrap; }
+    .echelle label { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 52px; padding: 8px 4px; border: 1px solid #2e2a25; border-radius: 3px; font-family: system-ui, sans-serif; font-size: 13px; color: #cfc8b9; }
+    .echelle label:has(input:checked) { border-color: var(--sable); background: rgba(200, 180, 140, 0.1); color: var(--texte); }
+    .echelle input { accent-color: var(--sable); }
+    .bornes { display: flex; justify-content: space-between; font-family: system-ui, sans-serif; font-size: 12px; color: var(--doux); margin-top: 6px; max-width: 300px; }
+    .grille { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 10px 12px; align-items: center; }
+    .grille > span { font-family: system-ui, sans-serif; font-size: 14px; color: #cfc8b9; }
+    input[type=text], textarea, select { width: 100%; font: 16px/1.55 Georgia, serif; color: var(--texte); background: #08090b; border: 1px solid #2e2a25; border-radius: 3px; padding: 10px 12px; }
+    textarea { min-height: 96px; resize: vertical; }
+    input[type=text]:focus, textarea:focus, select:focus { outline: 1px solid var(--sable); border-color: var(--sable); }
+    .identite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .identite label { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--doux); display: grid; gap: 6px; }
+    .cache { position: absolute; left: -9999px; }
+    .boutons { display: flex; gap: 14px; flex-wrap: wrap; margin: 22px 0 0; align-items: center; }
+    button { font: 16px Georgia, serif; letter-spacing: 0.04em; color: var(--texte); background: transparent; border: 1px solid var(--sable); padding: 12px 26px; border-radius: 2px; cursor: pointer; min-height: 44px; transition: background 0.3s, color 0.3s; }
+    button:hover, button:focus-visible { background: var(--sable); color: var(--fond); outline: none; }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    button.discret { border-color: #3a352f; color: var(--doux); }
+    .etat { font-family: system-ui, sans-serif; font-size: 14px; color: var(--doux); }
+    #secours[hidden] { display: none; }
+    .etat.erreur { color: var(--faux); }
+    #merci { display: none; text-align: center; padding: 12vh 0; }
+    #merci h2 { font-weight: 400; font-size: clamp(30px, 5vw, 44px); color: var(--sable); margin: 0 0 14px; }
+    #merci p { color: #cfc8b9; line-height: 1.65; max-width: 520px; margin: 0 auto 10px; }
+    body.envoye #formulaire, body.envoye .intro, body.envoye .surtitre, body.envoye h1 { display: none; }
+    body.envoye #merci { display: block; }
+    footer { margin-top: 40px; color: #5e584f; font-family: system-ui, sans-serif; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 560px) { .identite, .grille { grid-template-columns: minmax(0, 1fr); } .grille > span { margin-top: 6px; } }
+    @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="retour" href="../#chapitres">← Tous les chapitres</a>
+    <p class="surtitre">Après l'expérience</p>
+    <h1>Votre avis</h1>
+    <p class="intro">Vous venez de vivre <em>Traversées</em>. Votre avis nous aide à améliorer l'expérience pour les prochaines classes. Il n'y a pas de bonne réponse : dites ce que vous avez vraiment vécu. Votre nom est facultatif. N'écrivez rien de personnel que vous ne voudriez pas que votre enseignant·e lise.</p>
+
+    <!-- Netlify Forms : le formulaire est détecté au déploiement, les réponses arrivent dans le tableau de bord Netlify (Forms › avis). -->
+    <form id="formulaire" name="avis" method="POST" action="/avis/merci.html" data-netlify="true" netlify-honeypot="champ-robot">
+      <input type="hidden" name="form-name" value="avis">
+      <p class="cache"><label>Ne pas remplir : <input name="champ-robot" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="chapitres" value="">
+
+      <div class="bloc identite">
+        <label>Prénom (facultatif)<input type="text" name="prenom" autocomplete="given-name"></label>
+        <label>Groupe<input type="text" name="groupe" placeholder="ex. 502"></label>
+      </div>
+
+      <fieldset>
+        <legend><span class="n">1</span>Quels chapitres avez-vous faits ?</legend>
+        <div class="ligne" id="chapitres">
+          <label class="choix"><input type="checkbox" value="1 Le sable"> 1 · Le sable</label>
+          <label class="choix"><input type="checkbox" value="2 Partir"> 2 · Partir</label>
+          <label class="choix"><input type="checkbox" value="3 L'Entonnoir"> 3 · L'Entonnoir</label>
+          <label class="choix"><input type="checkbox" value="4 La Hielera"> 4 · La Hielera</label>
+          <label class="choix"><input type="checkbox" value="Questionnaire"> Le questionnaire</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">2</span>Dans l'ensemble, l'expérience m'a…</legend>
+        <div class="echelle">
+          <label><input type="radio" name="note_globale" value="1">1</label>
+          <label><input type="radio" name="note_globale" value="2">2</label>
+          <label><input type="radio" name="note_globale" value="3">3</label>
+          <label><input type="radio" name="note_globale" value="4">4</label>
+          <label><input type="radio" name="note_globale" value="5">5</label>
+        </div>
+        <div class="bornes"><span>laissé·e indifférent·e</span><span>beaucoup touché·e</span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">3</span>Le moment qui vous a le plus marqué·e, et pourquoi.</legend>
+        <textarea name="moment_marquant"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">4</span>Ce que vous avez appris sur les migrations.</legend>
+        <div class="echelle">
+          <label><input type="radio" name="apprentissage" value="1">1</label>
+          <label><input type="radio" name="apprentissage" value="2">2</label>
+          <label><input type="radio" name="apprentissage" value="3">3</label>
+          <label><input type="radio" name="apprentissage" value="4">4</label>
+          <label><input type="radio" name="apprentissage" value="5">5</label>
+        </div>
+        <div class="bornes"><span>rien de nouveau</span><span>beaucoup</span></div>
+        <p class="aide" style="margin-top:14px">Une chose que vous ne saviez pas avant :</p>
+        <textarea name="appris" style="min-height:70px"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">5</span>Y a-t-il un moment qui vous a dérangé·e ou mis·e mal à l'aise ?</legend>
+        <p class="aide">Ce n'est pas un problème : ces histoires sont dures. Votre réponse aide à mieux préparer les élèves.</p>
+        <div class="ligne">
+          <label class="choix"><input type="radio" name="malaise" value="non"> Non</label>
+          <label class="choix"><input type="radio" name="malaise" value="un peu"> Un peu</label>
+          <label class="choix"><input type="radio" name="malaise" value="oui"> Oui</label>
+        </div>
+        <textarea name="malaise_detail" placeholder="Lequel, si vous voulez le dire" style="min-height:70px;margin-top:8px"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">6</span>Comment avez-vous trouvé…</legend>
+        <div class="grille" id="aspects"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">7</span>La durée</legend>
+        <div class="ligne">
+          <label class="choix"><input type="radio" name="duree" value="trop court"> Trop court</label>
+          <label class="choix"><input type="radio" name="duree" value="bien"> Bien</label>
+          <label class="choix"><input type="radio" name="duree" value="trop long"> Trop long</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">8</span>Avez-vous eu des problèmes techniques ?</legend>
+        <div class="identite" style="margin-bottom:10px">
+          <label>Sur quel appareil ?
+            <select name="appareil">
+              <option value="">—</option>
+              <option>Ordinateur de l'école</option>
+              <option>Chromebook</option>
+              <option>Mon ordinateur</option>
+              <option>Téléphone</option>
+              <option>Tablette</option>
+            </select>
+          </label>
+        </div>
+        <textarea name="problemes" placeholder="Son, image qui saccade, commandes, une scène bloquée…" style="min-height:70px"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">9</span>Recommanderiez-vous <em>Traversées</em> à une autre classe ?</legend>
+        <div class="ligne">
+          <label class="choix"><input type="radio" name="recommande" value="oui"> Oui</label>
+          <label class="choix"><input type="radio" name="recommande" value="peut-être"> Peut-être</label>
+          <label class="choix"><input type="radio" name="recommande" value="non"> Non</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">10</span>Un dernier mot, une idée pour améliorer l'expérience ?</legend>
+        <textarea name="dernier_mot"></textarea>
+      </fieldset>
+
+      <div class="boutons">
+        <button type="submit" id="envoyer">Envoyer mon avis</button>
+        <span class="etat" id="etat" aria-live="polite"></span>
+      </div>
+      <div class="boutons" id="secours" hidden>
+        <button type="button" class="discret" id="copier">Copier mes réponses</button>
+        <span class="etat">et les remettre à votre enseignant·e.</span>
+      </div>
+    </form>
+
+    <section id="merci" aria-live="polite">
+      <h2>Merci.</h2>
+      <p>Votre avis a été envoyé. Il servira à améliorer <em>Traversées</em> pour les prochaines classes.</p>
+      <p><a href="../#chapitres" class="retour" style="margin-top:20px">Retour aux chapitres</a></p>
+    </section>
+
+    <footer>Traversées · Les réponses sont transmises à l'enseignant·e responsable du projet et ne sont pas publiées.</footer>
+  </main>
+
+  <script>
+    {
+      // Les aspects à évaluer (même échelle pour chacun)
+      const ASPECTS = [["aspect_histoire", "L'histoire"], ["aspect_son", "Le son et les voix"], ["aspect_images", "Les images"], ["aspect_commandes", "Les commandes"]];
+      const zone = document.getElementById("aspects");
+      zone.innerHTML = ASPECTS.map(([nom, lib]) => '<span>' + lib + '</span><div class="echelle">' +
+        [["1", "faible"], ["2", "moyen"], ["3", "bien"], ["4", "très bien"]].map(([v, t]) => '<label><input type="radio" name="' + nom + '" value="' + v + ' ' + t + '">' + t + '</label>').join("") + '</div>').join("");
+
+      const form = document.getElementById("formulaire");
+      const etat = document.getElementById("etat");
+      const bouton = document.getElementById("envoyer");
+
+      // Brouillon gardé dans ce navigateur, au cas où la page se recharge
+      const CLE = "traversees-avis-brouillon";
+      const lireBrouillon = () => { try { return JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) { return {}; } };
+      const b = lireBrouillon();
+      for (const el of form.elements) {
+        if (!el.name || el.type === "hidden" || el.name === "champ-robot") continue;
+        if (el.type === "radio") el.checked = b[el.name] === el.value;
+        else if (el.type !== "checkbox") el.value = b[el.name] || "";
+      }
+      document.querySelectorAll("#chapitres input").forEach((c) => { c.checked = (b._chapitres || []).includes(c.value); });
+      form.addEventListener("input", () => {
+        const d = {};
+        for (const el of form.elements) { if (!el.name || el.type === "hidden") continue; if (el.type === "radio") { if (el.checked) d[el.name] = el.value; } else if (el.type !== "checkbox") d[el.name] = el.value; }
+        d._chapitres = [...document.querySelectorAll("#chapitres input:checked")].map((c) => c.value);
+        try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {}
+      });
+
+      function donnees() {
+        form.elements.chapitres.value = [...document.querySelectorAll("#chapitres input:checked")].map((c) => c.value).join(", ");
+        const fd = new FormData(form);
+        return fd;
+      }
+      function texte() {
+        const fd = donnees(), L = ["TRAVERSÉES · MON AVIS"];
+        for (const [k, v] of fd.entries()) { if (k === "form-name" || k === "champ-robot" || !String(v).trim()) continue; L.push(k.replace(/_/g, " ") + " : " + v); }
+        return L.join("\n");
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        bouton.disabled = true; etat.className = "etat"; etat.textContent = "Envoi…";
+        try {
+          const corps = new URLSearchParams(donnees()).toString();
+          const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corps });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          try { localStorage.removeItem(CLE); } catch (e2) {}
+          document.body.classList.add("envoye");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+          etat.className = "etat erreur";
+          etat.textContent = "L'envoi n'a pas fonctionné. Vos réponses sont gardées sur cette page.";
+          document.getElementById("secours").hidden = false;
+          bouton.disabled = false;
+        }
+      });
+
+      document.getElementById("copier").addEventListener("click", async () => {
+        const t = texte();
+        try { await navigator.clipboard.writeText(t); etat.className = "etat"; etat.textContent = "Réponses copiées : collez-les dans un courriel ou dans Teams."; }
+        catch (e) { etat.textContent = "La copie n'a pas marché."; }
+      });
+
+      document.querySelectorAll("a.retour").forEach((a) => a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault(); document.body.classList.add("sortie"); setTimeout(() => { location.href = a.href; }, 900);
+      }));
+      window.addEventListener("pageshow", (e) => { if (e.persisted) document.body.classList.remove("sortie"); });
+    }
+  </script>
+</body>
+</html>
